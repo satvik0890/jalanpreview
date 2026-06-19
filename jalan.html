@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jalan Provisions - House of Quality Dry Fruits & Groceries in Gorakhpur</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- CORE STYLES & ANIMATIONS --- */
+        :root {
+            --brand-green: #1a5e3a; /* Deep, premium green from their brand */
+            --brand-gold: #c99c3a; /* Accent gold seen in images */
+            --text-dark: #222;
+            --text-light: #fff;
+            --bg-cream: #fbf9f1;
+            --transition-smooth: all 0.5s ease;
+        }
+
+        * { margin: 0; padding: 0; box-space: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg-cream); color: var(--text-dark); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: var(--transition-smooth); }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; }
+
+        /* Scroll Animation Triggers (Used later in JS) */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-zoom { opacity: 0; transform: scale(0.9); transition: all 0.8s ease-out; }
+        .reveal-zoom.active { opacity: 1; transform: scale(1); }
+
+        /* --- HEADER --- */
+        header { background: #fff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .logo { font-weight: 800; font-size: 1.5rem; color: var(--brand-green); text-transform: uppercase; letter-spacing: -1px; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a:hover { color: var(--brand-green); font-weight: 500; }
+        .mobile-nav-toggle { display: none; font-size: 1.5rem; color: var(--brand-green); cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        .hero { height: 90vh; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('https://jalanprovisions.com/wp-content/uploads/2021/04/dryfruits.jpg') no-repeat center center/cover; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--text-light); margin-top: 70px; padding: 0 5%; }
+        .hero-content { animation: heroFadeIn 1.5s ease-out; }
+        .hero h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+        .hero h1 span { color: var(--brand-gold); }
+        .hero p { font-size: 1.2rem; font-weight: 300; max-width: 700px; margin: 0 auto 30px auto; opacity: 0.9; }
+        .btn { display: inline-block; padding: 12px 30px; border-radius: 50px; font-weight: 700; text-transform: uppercase; transition: var(--transition-smooth); cursor: pointer; }
+        .btn-primary { background: var(--brand-green); color: var(--text-light); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); background: #237b4b; }
+
+        @keyframes heroFadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- CATEGORIES SECTION (ZOOM ANIMATION) --- */
+        .categories { padding: 80px 5%; text-align: center; }
+        .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 50px; position: relative; display: inline-block; color: var(--brand-green); }
+        .section-title::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); bottom: -10px; width: 60px; height: 4px; background: var(--brand-gold); border-radius: 2px; }
+        
+        .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .cat-card { background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: var(--transition-smooth); text-align: center; cursor: pointer; border: 2px solid transparent; }
+        .cat-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: var(--brand-gold); }
+        .cat-card i { font-size: 3rem; color: var(--brand-gold); margin-bottom: 20px; }
+        .cat-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; color: var(--brand-green); }
+        .cat-card p { font-size: 0.95rem; opacity: 0.8; line-height: 1.6; }
+
+        /* --- INSTAGRAM SHOWCASE --- */
+        .insta-feed { padding: 80px 5%; background: #fff; }
+        .section-intro { text-align: center; max-width: 700px; margin: 0 auto 60px auto; }
+        .insta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+        .insta-post { background: var(--bg-cream); border-radius: 10px; padding: 10px; transition: var(--transition-smooth); position: relative; overflow: hidden; cursor: pointer; }
+        .insta-post:hover { transform: scale(1.03); z-index: 10; }
+        .insta-post img { border-radius: 8px; box-shadow: 0 5px 10px rgba(0,0,0,0.05); }
+        .price-tag { position: absolute; bottom: 15px; right: 15px; background: rgba(0,0,0,0.7); color: #fff; padding: 5px 10px; font-size: 0.8rem; border-radius: 20px; font-weight: 700; }
+        .promo-banner { position: absolute; top: 15px; left: 0; background: #e74c3c; color: #fff; padding: 5px 15px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+
+        /* --- CONTACT & FOOTER --- */
+        .contact-footer { background: var(--brand-green); color: var(--text-light); padding: 80px 5% 40px 5%; margin-top: 50px; text-align: center; }
+        .contact-info { margin-bottom: 60px; display: flex; flex-direction: column; align-items: center; }
+        .contact-title { font-size: 2.2rem; font-weight: 800; margin-bottom: 15px; }
+        .address-box { max-width: 600px; line-height: 1.8; opacity: 0.9; margin-bottom: 30px; font-weight: 300; }
+        .address-box strong { color: var(--brand-gold); }
+        .contact-details { display: flex; flex-direction: column; gap: 15px; font-size: 1.2rem; }
+        .contact-details i { color: var(--brand-gold); margin-right: 10px; }
+        .social-icons { display: flex; gap: 20px; margin-top: 30px; }
+        .social-icons a { font-size: 2rem; opacity: 0.8; }
+        .social-icons a:hover { opacity: 1; transform: scale(1.1); color: var(--brand-gold); }
+        
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; font-size: 0.9rem; opacity: 0.7; font-weight: 300; }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.8rem; }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            .nav-links { position: fixed; top: 70px; left: 0; width: 100%; background: #fff; flex-direction: column; padding: 40px; text-align: center; gap: 20px; transform: translateX(100%); transition: var(--transition-smooth); box-shadow: 0 10px 20px rgba(0,0,0,0.1); z-index: 999; }
+            .nav-links.active { transform: translateX(0); }
+            .mobile-nav-toggle { display: block; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Jalan Provisions</div>
+        <i class="fas fa-bars mobile-nav-toggle"></i>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#categories">Dry Fruits</a></li>
+            <li><a href="#offers">Special Offers</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="https://wa.me/919935294850" class="btn btn-primary btn-sm"><i class="fab fa-whatsapp"></i> Order Now</a>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Quality Provisions for Your <span>Healthy Life</span></h1>
+            <p>Gorakhpur’s trusted house for premium dry fruits, Gujarati snacks, and essential home groceries.</p>
+            <a href="#categories" class="btn btn-primary">Explore Products</a>
+        </div>
+    </section>
+
+    <section id="categories" class="categories reveal-zoom">
+        <h2 class="section-title">What We Offer</h2>
+        <div class="cat-grid">
+            <div class="cat-card">
+                <i class="fas fa-seedling"></i>
+                <h3>Premium Dry Fruits</h3>
+                <p>The finest selection of almonds, cashews, pistachios, and more. Quality guaranteed.</p>
+            </div>
+            <div class="cat-card">
+                <i class="fas fa-bowl-food"></i>
+                <h3>Gujarati Snacks</h3>
+                <p>Authentic Gathia, Fafra, and Papdi – perfect for evening snacking.</p>
+            </div>
+            <div class="cat-card">
+                <i class="fas fa-shopping-basket"></i>
+                <h3>Daily Provisions</h3>
+                <p>Quality grains, rice, oils, and honey from India’s top brands.</p>
+            </div>
+            <div class="cat-card">
+                <i class="fas fa-box-open"></i>
+                <h3>Healthy Snacking</h3>
+                <p>Muesli, healthy corn & pea snacks, and gourmet provisions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="offers" class="insta-feed">
+        <div class="section-intro reveal">
+            <h2 class="section-title">This Week’s Hot Offers</h2>
+            <p>Direct from our popular Instagram catalog. Place your order directly via WhatsApp or visit our store.</p>
+        </div>
+        
+        <div class="insta-grid reveal-zoom">
+            <div class="insta-post">
+                <span class="promo-banner">LIMITED TIME</span>
+                <img src="https://via.placeholder.com/250x300/e6efe1/1a5e3a?text=Gujarati+Food" alt="Gujarati Snacks Post">
+                <p class="price-tag">Best Price!</p>
+            </div>
+            
+            <div class="insta-post">
+                <span class="promo-banner">BUMPER OFFER</span>
+                <img src="https://via.placeholder.com/250x300/fcf6e6/c99c3a?text=Honey+%2B+Rice" alt="Honey Rice Offer Post">
+                <p class="price-tag">FREE OFFER</p>
+            </div>
+
+            <div class="insta-post">
+                <img src="https://via.placeholder.com/250x300/e6efe1/1a5e3a?text=Muesli+Offer" alt="Muesli Post">
+                <p class="price-tag">₹300/- Only</p>
+            </div>
+
+            <div class="insta-post">
+                <span class="promo-banner">20% OFF</span>
+                <img src="https://via.placeholder.com/250x300/fcf6e6/c99c3a?text=Dry+Fruit+Combos" alt="Dry Fruit Combos Post">
+                <p class="price-tag">Smart Snack</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="https://instagram.com/jalanprovisions" class="btn btn-outline" style="border: 2px solid var(--brand-green); color: var(--brand-green);">View all offers on Instagram</a>
+        </div>
+    </section>
+
+    <footer id="contact" class="contact-footer reveal">
+        <div class="contact-info">
+            <h2 class="contact-title">Visit Us in Gorakhpur</h2>
+            <div class="address-box">
+                PRANEET JALAN | <strong>MOBILE: 9935294850</strong><br>
+                19, JALKAL BUILDING, GOLGHAR, GORAKHPUR-273001 (UTTAR PRADESH)
+            </div>
+            <div class="contact-details">
+                <div><a href="tel:919935294850"><i class="fas fa-phone"></i> 9935294850</a></div>
+                <div><a href="https://wa.me/919935294850"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a></div>
+            </div>
+            <div class="social-icons">
+                <a href="https://instagram.com/jalanprovisions"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2023 Jalan Provisions. All Rights Reserved. Built by You.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Mobile Menu Toggle
+        const menuToggle = document.querySelector('.mobile-nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('fa-times'); // Changes bars to X icon
+        });
+
+        // 2. Close mobile menu when a link is clicked
+        navLinks.addEventListener('click', () => {
+            if(window.innerWidth <= 768) {
+                navLinks.classList.remove('active');
+                menuToggle.classList.remove('fa-times');
+            }
+        });
+
+        // 3. Scroll Animation Trigger Logic
+        const reveals = document.querySelectorAll('.reveal, .reveal-zoom');
+
+        function triggerReveal() {
+            for (let i = 0; i < reveals.length; i++) {
+                let windowHeight = window.innerHeight;
+                let elementTop = reveals[i].getBoundingClientRect().top;
+                let elementVisible = 150; // Triggers when element is 150px into view
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                } else {
+                    // Optional: Remove class to re-animate when scrolling back up
+                    // reveals[i].classList.remove('active'); 
+                }
+            }
+        }
+
+        window.addEventListener('scroll', triggerReveal);
+
+        // Run once on load to show elements already in view
+        triggerReveal();
+    </script>
+</body>
+</html>
